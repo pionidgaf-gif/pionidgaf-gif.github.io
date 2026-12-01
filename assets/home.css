@@ -752,3 +752,35 @@ html:not(.js) .qz-offer { display: none; }
 .pj.k-assalom.on .pj-d, .pj.k-partner.on .pj-d { opacity: 0.42; }
 .pj.k-assalom.on .pj-g, .pj.k-partner.on .pj-g { opacity: 0.12; animation: none; }
 .pj.k-assalom.hi .pj-d, .pj.k-partner.hi .pj-d { opacity: 1; }
+
+/* ───────── правки по критике 01.12 ───────── */
+.qz-smm { display: inline-block; margin-top: 14px; padding: 6px 0; font-size: 14px; color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+.s-hero.quiz-end .qz-smm { display: none; }
+.people-note, .umap-osm, .hud-src, .vm-cap, .lead-priv, .hb-card .tag, .qz-seg b { font-size: 13px; }
+@media (max-width: 820px) {
+  .s-hero .copy .eyebrow, .gate__label, .gate__sub, .gate__was { font-size: 13px; }
+  /* первый экран: длинная строка об оплате и ссылка на SMM помещаются без прокрутки */
+  .s-hero:not(.quiz-end) .pin { padding-top: max(32svh, 150px); padding-bottom: 8px; }
+  .s-hero:not(.quiz-end) .veil { background: linear-gradient(0deg, var(--night) 0%, var(--night) 64svh, rgba(9, 10, 14, 0.9) 69svh, rgba(9, 10, 14, 0) 77svh); }
+  .s-hero .copy .eyebrow { margin-bottom: 8px; }
+  .s-hero:not(.quiz-end) .qz-h1 { font-size: clamp(25px, 7vw, 32px); margin-bottom: 10px; }
+  .qz-smm { margin-top: 8px; padding: 4px 0; }
+  /* итог анкеты: дома остаются над заголовком, текст на тёмном фоне */
+  .s-hero.quiz-end .veil { background: linear-gradient(0deg, var(--night) 0%, var(--night) 70svh, rgba(9, 10, 14, 0.86) 75svh, rgba(9, 10, 14, 0) 82svh); }
+}
+@media (max-width: 820px) and (max-height: 720px) {
+  .s-hero:not(.quiz-end) .pin { padding-top: 92px; }
+  .s-hero:not(.quiz-end) .qz-opts button { min-height: 42px; padding: 7px 14px; }
+  .s-hero:not(.quiz-end) .veil { background: rgba(9, 10, 14, 0.82); }
+}
+@media (min-width: 821px) {
+  /* новый заголовок длиннее: держим две строки, чтобы колонка не заходила под меню */
+  html[lang="uz"] .s-hero:not(.quiz-end) .qz-h1, html[lang="en"] .s-hero:not(.quiz-end) .qz-h1 { font-size: clamp(26px, min(2.75vw, 5.2vh), 46px); max-width: none; margin-bottom: clamp(12px, 2vh, 22px); }
+  .s-hero .qz-smm { margin-top: 8px; }
+}
+
+/* ссылка на страницу «14 этапов» */
+.proc-link { margin-top: 18px; font-size: 16px; line-height: 1.4; }
+.proc-link a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.proc-link svg { width: 16px; height: 16px; flex: none; }
+.s-price .proc-link a { color: #14110a; }

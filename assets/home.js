@@ -128,7 +128,7 @@ function apply() { // переносим состояние в сцену пер
   if (!scene) return;
   const S = scene.S;
   if (mode === 'final') {
-    S.lit += (1196 - S.lit) * (hero ? 0.08 : 0.02); S.air += ((narrow() ? 0 : 0.92) - S.air) * 0.06; S.fin += ((narrow() ? 0 : 1) - S.fin) * 0.06; S.dolly = 0; S.fall = 0; // на телефоне дома остаются крупно вверху, как в первом экране
+    S.lit += (VISITS[3] - S.lit) * (hero ? 0.08 : 0.02); S.air += ((narrow() ? 0 : 0.92) - S.air) * 0.06; S.fin += ((narrow() ? 0 : 1) - S.fin) * 0.06; S.dolly = 0; S.fall = 0; // на телефоне дома остаются крупно вверху, как в первом экране
     if (hiIdx >= 0 && yours && !yours.hidden) { const p = scene.project(hiIdx); yours.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) translate(-50%,-190%)`; }
   } else { S.lit = H.lit; S.air = H.air; S.dolly = H.dolly; S.fall = H.fall; S.fin = 0; }
 }
@@ -152,7 +152,7 @@ async function initScene() {
   if (!hero) { // страница контактов: квартал сразу в позе финала, окна зажигаются при открытии
     mode = 'final'; window.__scene = true;
     scene.U.uDraw.value = 2; scene.U.uFill.value = 1; scene.U.uEdge.value = 0.2;
-    if (reduce || !gsap) { scene.S.lit = 1196; scene.S.air = narrow() ? 0 : 0.92; scene.S.fin = narrow() ? 0 : 1; scene.once(); canvas.classList.add('is-ready'); return; }
+    if (reduce || !gsap) { scene.S.lit = VISITS[3]; scene.S.air = narrow() ? 0 : 0.92; scene.S.fin = narrow() ? 0 : 1; scene.once(); canvas.classList.add('is-ready'); return; }
     scene.S.lit = VISITS[0]; scene.S.air = narrow() ? 0 : 0.5; canvas.classList.add('is-ready');
     new IntersectionObserver((es) => { if (es[0].isIntersecting && !document.hidden) scene.start(); else scene.stop(); }, { threshold: 0 }).observe(finalS);
     document.addEventListener('visibilitychange', () => { if (document.hidden) scene.stop(); else scene.start(); });
@@ -319,6 +319,7 @@ async function initVoronka() {
     buttons: $$('#vmonths button'), mark: $('#vmark'), data, thousands: sep, reduce,
     sub1: (i) => `${MM.months[i]} · ${i < 3 ? MM.before : MM.after}`,
   });
+  if (narrow()) v.select(3, true);
   if (reduce || !ST) return;
   // вход в сцену: первые точки потока золотые — это люди из окон первого экрана
   if (gsap && v.state) {
@@ -329,7 +330,7 @@ async function initVoronka() {
   ST.create({
     trigger: $('.track', root), start: 'top top', end: 'bottom bottom',
     onUpdate(self) { // прокрутка ведёт по месяцам: январь → апрель → май → июнь
-      const p = self.progress, want = p < 0.1 ? 0 : p < 0.55 ? 3 : p < 0.8 ? 4 : 5;
+      const p = self.progress, want = narrow() ? (p < 0.45 ? 3 : p < 0.75 ? 4 : 5) : p < 0.1 ? 0 : p < 0.55 ? 3 : p < 0.8 ? 4 : 5; // телефон: сразу месяц с нами
       if (want === byScroll) return;
       // докрутили быстро — показываем месяц сразу, без волны: поток не должен стоять пустым
       const fast = Math.abs(self.getVelocity()) > 3200 && want >= 3;

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://musaevmarketing.uz/sitemap.xml
+Sitemap: https://www.musaevmarketing.uz/sitemap.xml
