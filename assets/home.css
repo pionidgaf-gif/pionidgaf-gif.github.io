@@ -784,3 +784,15 @@ html:not(.js) .qz-offer { display: none; }
 .proc-link a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .proc-link svg { width: 16px; height: 16px; flex: none; }
 .s-price .proc-link a { color: #14110a; }
+
+/* зона нажатия на телефоне не меньше 44 px (02.12.2026) */
+@media (max-width: 820px) {
+  .foot-nav { gap: 0 24px; }
+  .foot-nav a, .foot-row a { display: inline-flex; align-items: center; min-height: 44px; }
+  .foot-row { gap: 0 22px; }
+  .menu-tg { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+}
+
+@media (max-width: 820px) { .foot-row .langs { margin-left: -8px; } }
+/* 03.12.2026, скорость: текст первого экрана виден сразу, анимируется только сдвиг. Прозрачность 0 откладывала LCP на ~1 с */
+.s-hero .fade, .ph .fade { opacity: 1; }
